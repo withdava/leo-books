@@ -218,10 +218,7 @@ const makePdf=r=>{
  [['Full legal name',r.name],['Email',r.email],['Phone',r.phone],['Driver license number',r.dl],['Permanent home address',r.address],['Signed',r.signedAt?(r.signedLocal||'')+' ('+r.signedAt+')':'']].forEach(([k,v])=>txt(k+': '+(v||B),10.5,false,1));
  if(r.signedAt)txt('She checked: "I have read this whole Agreement and I agree to all of it" and "I agree to sign electronically and to get this Agreement electronically."',9.5,false,8);
  need(120);if(okImg(r.signature)){try{d.addImage(r.signature,'PNG',M,y,240,80)}catch(e){}}y+=84;d.setDrawColor(150);d.line(M,y,M+260,y);y+=4;txt('Signature',9,false,8);
- txt('Device: '+(r.ua||''),8,false,10);
- for(const p of RES){const x=residents[p.key];need(150);txt('Signature of Resident: '+p.name,12.5,true,4);
-  if(x&&okImg(x.signature)){txt('Signed: '+(x.signedLocal||''),10.5,false,4);try{d.addImage(x.signature,'PNG',M,y,240,80)}catch(e){}y+=84}else{txt('Date: ________________',10.5,false,4);y+=50}
-  d.line(M,y,M+260,y);y+=4;txt('Signature',9,false,10)}
+ txt('Device: '+(r.ua||''),8,false,2);
  return d.output('blob')};
 const fnameBlank='House-Sitting Agreement - 509 Tremont Ave.pdf';
 const fname=r=>'House-Sitting Agreement signed by '+String(r.name||'sitter').replace(/[^\w ]+/g,'')+'.pdf';
