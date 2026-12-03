@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>House-Sitting Agreement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm but exact, a document someone signs
+   IDEA: a house binder: the agreement, the signing page, then the house-info tabs
+   PICTURE: the house at 509 Tremont with Lenny in the window
+   COLOUR/TYPE: Long Beach ocean blue + coral on white; Fraunces titles, Inter text
+   LAYOUT: one reading column, sticky section links, locked info until signed */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1720);--ink:light-dark(#14202b,#e9eef3);--mut:light-dark(#56636f,#9fb0bf);--deep:#1d3b5a;--coral:#ff6b4a;--sand:light-dark(#f4efe6,#18222d);--line:light-dark(#dfe4e8,#2b3946);--card:light-dark(#fff,#141e29)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:820px;margin:0 auto}
+button,input,textarea{font:inherit;font-size:16px;color:inherit}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.btn.pri{background:var(--coral);border-color:var(--coral);color:#1a0d08}.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.mut{color:var(--mut);font-size:14px}.note{padding:12px 16px;border-radius:10px;background:var(--sand);border:1px solid var(--line)}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--deep);color:#fff}.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero h1{font-size:clamp(32px,5vw,50px)}.hero p{color:#d6e2ee;margin:.2em 0}
+.pill{display:inline-block;margin-top:16px;padding:6px 14px;border-radius:999px;background:#ffffff22;font-size:14px;font-weight:600}.pill.ok{background:#3ccf82;color:#06210f}
+.hero svg{width:100%;height:auto;max-height:250px}
+nav.links{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:8px max(5vw,16px);overflow-x:auto}
+nav.links a{flex:none;padding:8px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}nav.links a:hover{background:var(--sand)}
+@media(max-width:600px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-height:180px}}
+</style>
+<header class="band hero"><div class="wrap">
+<div><h1>House-Sitting Agreement</h1><p>509 Tremont Ave, Long Beach, CA 90814</p><p>December 5, 2026, 8:00 AM to January 15, 2027, 9:00 AM</p><span class="pill" id="status">Not signed yet</span></div>
+<svg viewBox="0 0 320 240" role="img" aria-label="A house with a cat in the window">
+<rect x="0" y="200" width="320" height="40" fill="#16304a"/>
+<path d="M60 112 L160 40 L260 112 Z" fill="#ff6b4a"/><path d="M160 40 L260 112 L244 112 L160 52 Z" fill="#000" opacity=".15"/>
+<rect x="76" y="110" width="168" height="92" fill="#f4efe6"/><rect x="196" y="110" width="48" height="92" fill="#000" opacity=".07"/>
+<rect x="142" y="140" width="36" height="62" rx="3" fill="#1d3b5a"/><circle cx="171" cy="172" r="2.5" fill="#ffd27a"/>
+<rect x="92" y="130" width="38" height="34" rx="3" fill="#ffd27a"/><rect x="192" y="130" width="38" height="34" rx="3" fill="#ffd27a"/>
+<path d="M200 164 v-14 l5 -7 l4 6 h6 l4 -6 l5 7 v14 Z" fill="#14202b"/>
+<path d="M92 147 h38 M111 130 v34" stroke="#f4efe6" stroke-width="3"/>
+<rect x="284" y="150" width="8" height="52" fill="#3a2a1d"/><circle cx="288" cy="140" r="22" fill="#2f7d5b"/>
+</svg></div></header>
+<nav class="links"><a href="#agreement">Agreement</a><a href="#sign">Sign</a><a href="#info">House info</a></nav>
+
+<style>
+#agr h3{font-size:22px;margin-top:1.6em}#agr li{margin:.35em 0}#agr ol{padding-left:1.4em}
+table{border-collapse:collapse;width:100%;margin:.8em 0;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mut)}td:nth-child(2){white-space:nowrap}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut)}}
+</style>
+<section class="band" id="agreement"><div class="wrap">
+<h2>The agreement</h2>
+<p class="mut">Please read every section. You sign it in the next section.</p>
+<div class="row" style="margin:0 0 8px"><button class="btn" id="dlBlank">Download the agreement (PDF)</button></div>
+<div id="agr"></div>
+</div></section>
+
+<style>
+#sign{background:var(--sand)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.full{grid-column:1/-1}
+label.f{display:block;font-weight:600;font-size:15px}label.f input{display:block;width:100%;margin-top:4px;min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.check{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:15px}.check input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--coral)}
+.pad{position:relative;height:180px;border-radius:12px;border:2px dashed var(--line);background:#fff;overflow:hidden;margin-top:6px}.pad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.pad span{position:absolute;left:16px;bottom:34px;right:16px;border-top:1px solid #b9c2ca;pointer-events:none}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+#err{color:#c62f12;font-weight:600;min-height:1.2em}.done{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}.done img{max-width:300px;width:100%;background:#fff;border-radius:8px;border:1px solid var(--line)}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+<section class="band" id="sign"><div class="wrap">
+<h2>Sign the agreement</h2>
+<p class="note" id="gate" hidden></p>
+<form id="fs" method="POST" enctype="multipart/form-data" hidden></form>
+<form id="form" novalidate>
+<div class="grid">
+<label class="f full">Full legal name<input id="fName" autocomplete="name" required></label>
+<label class="f">Email (your signed copy goes here)<input id="fEmail" type="email" autocomplete="email" required></label>
+<label class="f">Phone<input id="fPhone" type="tel" autocomplete="tel" required></label>
+<label class="f">Driver license number<input id="fDl" autocomplete="off" required></label>
+<label class="f full">Permanent home address<input id="fAddr" autocomplete="street-address" required></label>
+</div>
+<label class="check"><input type="checkbox" id="cAgree"><span>I have read this whole Agreement and I agree to all of it.</span></label>
+<label class="check"><input type="checkbox" id="cEsign"><span>I agree to sign electronically and to get this Agreement electronically. My electronic signature counts the same as my handwritten one.</span></label>
+<p style="margin:16px 0 0;font-weight:600">Draw your signature</p>
+<div class="pad"><canvas id="pad" aria-label="Signature pad"></canvas><span></span></div>
+<div class="row"><button type="button" class="btn" id="clear">Clear signature</button></div>
+<p id="err" role="alert"></p>
+<button class="btn pri" id="submit" type="submit" disabled>Sign the agreement</button>
+<p class="mut" id="tickNote">Tick both boxes above to turn on the Sign button.</p>
+<p class="mut">When you tap Sign, your signed copy (PDF) downloads to your device and is emailed to David. You also get an email with a copy of what you submitted. A quick "I'm not a robot" check may appear first.</p>
+</form>
+<div class="done" id="done" hidden>
+<h3>Signed. Thank you!</h3><p id="doneTxt"></p><img id="doneSig" alt="Your signature">
+<div class="row"><button class="btn pri" id="dlMine">Download my signed copy (PDF)</button><span class="mut" id="dlMsg"></span></div>
+<p class="mut">A copy was emailed to David, and a confirmation went to your email. The house info below is now open.</p>
+</div>
+</div></section>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:12px}
+.tile{min-height:88px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:14px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;font-weight:600}
+.tile svg{width:26px;height:26px;color:var(--coral)}.tile[aria-pressed=true]{border-color:var(--coral);box-shadow:0 0 0 2px var(--coral) inset}
+.panel{margin-top:14px;border-radius:14px;background:var(--sand);border:1px solid var(--line);padding:18px}
+.kv{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0}.kv b{min-width:6em}.big{font-size:28px;font-weight:600;letter-spacing:.04em;overflow-wrap:anywhere}
+.body{white-space:pre-wrap}.edit label.f{margin:10px 0}.edit textarea{display:block;width:100%;min-height:120px;margin-top:4px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+</style>
+<section class="band" id="info"><div class="wrap">
+<h2>House info</h2>
+<p class="note" id="lock">Wi-Fi, the door code, trash and parking info, and nearby places open here after you sign.</p>
+<div class="tiles" id="tiles"></div>
+<div class="panel" id="panel" hidden></div>
+</div></section>
+
+<p class="mut" id="toast" style="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:10px;margin:0" hidden></p>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+{
+const VERSION='Version 1, December 2, 2026';
+const AGR=[
+{p:'This Agreement lets the House Sitter stay at the Property only while caring for the home and the cat Lenny from December 5, 2026 to January 15, 2027. It does not rent the Property and does not create a tenancy.'},
+{h:'1. Parties, Property and Term'},
+{p:'**Residents:** David Davliatov and Alicia Renteria-Davliatov (together, the "Residents").'},
+{p:'**House Sitter:** Alma Lee Camera (the "House Sitter"), with the driver license number, permanent home address, phone and email she enters when signing below.'},
+{p:'**Property:** 509 Tremont Ave, Long Beach, CA 90814 (the "Property").'},
+{p:'**Term:** The House Sitter may arrive on December 5, 2026 at 8:00 AM and must leave by January 15, 2027 at 9:00 AM (the "End Time").'},
+{p:'**Purpose:** The House Sitter will look after the Property, care for the Residents\' cat Lenny, and water the house plants. In exchange, the Residents give the House Sitter temporary permission to stay at the Property during the Term. No rent is charged or paid, and the House Sitter\'s services are not rent.'},
+{h:'2. No Tenancy: Temporary Permission Only'},
+{ol:['**License, not a lease.** The House Sitter is a service provider with a temporary, revocable permission (a "license") to be at the Property. She is not a tenant, subtenant, roommate or lodger, and this Agreement is not a lease or rental agreement.',
+'**No rent.** No rent, money or other payment is charged for the stay. Her house-sitting and pet-care work is not rent.',
+'**Permanent home elsewhere.** The House Sitter confirms that the address she enters when signing is her permanent home, that she is not making the Property her residence, and that she will leave at the End Time.',
+'**No address change.** The House Sitter will not receive mail or packages at the Property, register the Property as her address anywhere (including DMV, bank, voter or employer records), or put any utility, service or account in her name at the Property.',
+'**No sole possession.** The Residents, their trusted neighbors and the property manager keep access to the Property at all times (see Section 5). The House Sitter never has sole possession of the Property.',
+'**Limited belongings.** The House Sitter may bring personal items only (clothes, toiletries, a laptop and similar) that fit in 2 suitcases. No furniture.',
+'**Leaving on time.** At the End Time, the House Sitter\'s permission ends automatically, with no further notice. If she has not left, she will be a trespasser, and the Residents may ask law enforcement to remove her.',
+'**Late departure charge.** For each day or part of a day she stays past the End Time without the Residents\' written consent, the House Sitter will pay the Residents $150 as a reasonable estimate of their costs, plus any lock change, cleaning and legal costs.',
+'**Items left behind.** Belongings left after the End Time may be handled as abandoned property under California law.']},
+{h:'3. Duties'},
+{p:'The House Sitter agrees to do the following tasks on schedule for the whole Term.'},
+{t:[['Task','How often','Details'],
+['Check Lenny\'s automatic feeder','Every 2–3 days','Make sure it dispenses food and has enough food in it. Refill or fix it if needed.'],
+['Indoor litter box','Once a day','Scoop out the clumps.'],
+['Outdoor automatic litter box (back of the house)','Every 3–5 days','Empty the waste container.'],
+['Outdoor litter replacement','Every 10 days','Replace all the litter.'],
+['Charge Lenny\'s GPS collar','Every 3–5 days','Put the collar back on Lenny as soon as it is charged.'],
+['Clean up accidents','As needed','Lenny may get stressed and pee in different places. Clean it up the same day with pet-safe cleaner.'],
+['Plants next to the bed (2)','Every 2 weeks','Water them.'],
+['Plant on the table (1)','Once a week','Water it.'],
+['Plants on the floor (2)','Once a week','Water them.'],
+['Plant in the kitchen (1)','Once a week','Water it.'],
+['Trash bins','Every Monday','Trash pickup is every Tuesday. Take the bins to the curb on Monday and bring them back after pickup.']]},
+{p:'**Lenny\'s health and safety.** The House Sitter will follow the Residents\' instructions on whether Lenny may go outside, keep doors and windows closed otherwise, and check on him and his GPS location every day. If Lenny is sick, hurt, not eating, or missing, she will contact the Residents right away and call the vet (Section 6). She may approve emergency vet care up to $1,000 without waiting for the Residents\' answer. Any cost over $1,000 needs the Residents\' approval first.'},
+{h:'4. House Rules'},
+{ol:['**Rooms she may use:** one bedroom, the living room, the kitchen, and the bathroom. The second bedroom stays locked. She will not enter it or try to open it.',
+'**No guests.** No visitors, overnight guests, parties, or other people staying at the Property. No subletting, Airbnb, or renting out any part of the Property.',
+'**No smoking** of any kind inside the house (including vaping and cannabis).',
+'**Away no more than 24 hours.** She will not leave the Property for more than 24 hours in a row. Lenny must never go more than 24 hours without a visit.',
+'**Parking:** She may park one car in the Residents\' spot by the driveway. Thursdays and Fridays are street-cleaning days, so she must read and follow the posted signs. She pays any parking tickets, tow fees or fines she gets.',
+'**TV and food:** She may use the TV and eat the food in the house.',
+'**Property care:** She will keep the Property clean, lock all doors and windows when she leaves, keep the back gates closed at all times (a neighbor\'s dog can come in and pee inside the house, which stresses Lenny), and not move furniture, change locks or codes, make copies of keys, or let anyone else in.',
+'**Lease and building rules:** She will follow the noise, parking, trash and other rules of the Residents\' lease and the property manager.',
+'**Privacy:** She will not go through the Residents\' personal papers, closets or devices, or post the Property\'s address or photos of its inside online.',
+'**Security cameras:** She understands the Property may have security cameras outside. There are no cameras in her bedroom or the bathroom.',
+'**No illegal activity** at the Property.']},
+{h:'5. Access, Ending Early, Damage and Liability'},
+{ol:['**Access any time.** The Residents, their trusted neighbors and the property manager may enter and check the Property at any time, with or without notice.',
+'**Ending early.** The Residents may end this permission at any time by text or written notice. The House Sitter must leave within 24 hours of that notice, or right away if she breaks a House Rule, harms Lenny, damages the Property, or brings anyone else in. The House Sitter may end it with 7 days\' notice, as long as she arranges with the Residents for Lenny\'s care.',
+'**Move-in inventory.** On the first day, both sides will take dated photos and video of every room and sign Exhibit A. Any damage beyond normal wear found later is the House Sitter\'s responsibility.',
+'**Damage and loss.** The House Sitter will pay for any damage, loss or theft caused by her or by anyone she lets in, and for any fines or charges the Residents get because of her.',
+'**Her own risk.** The House Sitter stays at her own risk. She is responsible for her own belongings, health and car. She releases the Residents from claims for injury or loss, except for losses caused by the Residents\' gross negligence.',
+'**Indemnity.** The House Sitter will cover the Residents for any claims, costs and attorney\'s fees caused by her actions or her breaking this Agreement.',
+'**Keys and codes.** There are no keys. The House Sitter gets the keypad door code. She will not share it with anyone, and it stops working at the End Time. The Residents may change the code at any time.',
+'**Check-out.** By the End Time, she will clean the rooms she used, wash the sheets and towels she used, take out the trash, and leave Lenny with full food, water and clean litter.']},
+{h:'6. Contacts'},
+{p:'For any question or problem, the House Sitter will text or call the Residents first.'},
+{t:[['Contact','Role','Phone'],['Alicia Renteria-Davliatov','Resident','+1 (323) 594-1399'],['David Davliatov','Resident','+1 (972) 357-6531'],['Belmont Heights Animal Hospital, 255 Redondo Ave, Long Beach, CA 90803','Lenny\'s vet','+1 (562) 439-6871'],['Adriana','Property manager','+1 (424) 744-6270'],['Tonia Moore','Next-door neighbor','+1 (562) 644-3852'],['Erica Grignaschi','Neighbor across the street','+1 (510) 345-9069']]},
+{h:'7. General Terms'},
+{ol:['This is the whole agreement. Changes count only if both sides agree in writing (text messages count).','If a court finds any part invalid, the rest still applies.','California law governs. Any dispute will be handled in Los Angeles County.','The House Sitter confirms she read this Agreement, had time to ask questions, and signs it freely.','The House Sitter signs electronically on this page. Her electronic signature has the same effect as a handwritten one.']},
+{h:'Exhibits'},
+{ol:['**Exhibit A:** Move-in inventory: dated photos and video of each room, signed by both sides on December 5, 2026.','**Exhibit B:** Property manager\'s contact information.','**Exhibit C:** Copy of the House Sitter\'s driver license, checked against the physical card.','**Exhibit D:** Belmont Heights Animal Hospital contact information.']}
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>t.split(/(\*\*[^*]+\*\*)/).map(p=>p.startsWith('**')?'<b>'+esc(p.slice(2,-2))+'</b>':esc(p)).join('');
+const plain=s=>s.replace(/\*\*/g,'');
+$('#agr').innerHTML=AGR.map(b=>b.h?`<h3>${esc(b.h)}</h3>`:b.p?`<p>${fmt(b.p)}</p>`:b.ol?`<ol>${b.ol.map(x=>`<li>${fmt(x)}</li>`).join('')}</ol>`:b.t?`<div class="scroll"><table class="stack"><thead><tr>${b.t[0].map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${b.t.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'').join('');
+
+const RES=[{key:'david',name:'David Davliatov'},{key:'alicia',name:'Alicia Renteria-Davliatov'}];const residents={};
+const TO='daviddavlyatov@gmail.com';
+let mine=null,openId=null;
+const toastEl=$('#toast');let tt;
+const toast=m=>{toastEl.textContent=m;toastEl.hidden=false;clearTimeout(tt);tt=setTimeout(()=>toastEl.hidden=true,2600)};
+// signature pads
+const makePad=cv=>{const cx=cv.getContext('2d');let drawn=false,last=null,w=0;
+ const size=()=>{const r=cv.getBoundingClientRect();if(!r.width||Math.round(r.width)===w)return;w=Math.round(r.width);const d=Math.min(devicePixelRatio||1,2);cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);cx.lineWidth=2.4;cx.lineCap='round';cx.lineJoin='round';cx.strokeStyle='#14202b';cx.fillStyle='#14202b';drawn=false};
+ const ro=new ResizeObserver(size);ro.observe(cv);
+ const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);last=pos(e);cx.beginPath();cx.arc(last[0],last[1],1.1,0,7);cx.fill();drawn=true});
+ cv.addEventListener('pointermove',e=>{if(!last)return;const p=pos(e);cx.beginPath();cx.moveTo(...last);cx.lineTo(...p);cx.stroke();last=p;drawn=true});
+ const up=()=>last=null;cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ return{drawn:()=>drawn,clear:()=>{cx.clearRect(0,0,cv.width,cv.height);drawn=false},png:()=>{const o=document.createElement('canvas');o.width=600;o.height=Math.round(600*cv.height/cv.width)||180;const c=o.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,o.width,o.height);c.drawImage(cv,0,0,o.width,o.height);return o.toDataURL('image/png')}}};
+const pad=makePad($('#pad'));
+$('#clear').onclick=()=>pad.clear();
+const okImg=s=>typeof s==='string'&&s.startsWith('data:image/png;base64,');
+
+// PDF
+const makePdf=r=>{
+ const {jsPDF}=window.jspdf;const d=new jsPDF({unit:'pt',format:'letter'});const M=54,W=612-2*M;let y=M;
+ const need=h=>{if(y+h>792-M){d.addPage();y=M}};
+ const txt=(s,size=10.5,bold=false,gap=4)=>{d.setFont('helvetica',bold?'bold':'normal');d.setFontSize(size);for(const l of d.splitTextToSize(String(s).replace(/[–—]/g,'-').replace(/[‘’]/g,"'").replace(/[“”]/g,'"'),W)){need(size*1.4);d.text(l,M,y+size);y+=size*1.4}y+=gap};
+ txt('House-Sitting and Pet-Care Services Agreement',16,true,2);txt(VERSION,9,false,10);
+ for(const b of AGR){if(b.h)txt(b.h,12.5,true,4);else if(b.p)txt(plain(b.p));else if(b.ol)b.ol.forEach((x,i)=>txt((i+1)+'. '+plain(x),10.5,false,2));else if(b.t)b.t.slice(1).forEach(x=>txt('- '+x[0]+' - '+x[1]+(x[2]?': '+x[2]:''),10.5,false,2));}
+ y+=10;txt('Electronic signature of the House Sitter',12.5,true,4);
+ const B='____________________________';
+ [['Full legal name',r.name],['Email',r.email],['Phone',r.phone],['Driver license number',r.dl],['Permanent home address',r.address],['Signed',r.signedAt?(r.signedLocal||'')+' ('+r.signedAt+')':'']].forEach(([k,v])=>txt(k+': '+(v||B),10.5,false,1));
+ if(r.signedAt)txt('She checked: "I have read this whole Agreement and I agree to all of it" and "I agree to sign electronically and to get this Agreement electronically."',9.5,false,8);
+ need(120);if(okImg(r.signature)){try{d.addImage(r.signature,'PNG',M,y,240,80)}catch(e){}}y+=84;d.setDrawColor(150);d.line(M,y,M+260,y);y+=4;txt('Signature',9,false,8);
+ txt('Device: '+(r.ua||''),8,false,10);
+ for(const p of RES){const x=residents[p.key];need(150);txt('Signature of Resident: '+p.name,12.5,true,4);
+  if(x&&okImg(x.signature)){txt('Signed: '+(x.signedLocal||''),10.5,false,4);try{d.addImage(x.signature,'PNG',M,y,240,80)}catch(e){}y+=84}else{txt('Date: ________________',10.5,false,4);y+=50}
+  d.line(M,y,M+260,y);y+=4;txt('Signature',9,false,10)}
+ return d.output('blob')};
+const fnameBlank='House-Sitting Agreement - 509 Tremont Ave.pdf';
+const fname=r=>'House-Sitting Agreement signed by '+String(r.name||'sitter').replace(/[^\w ]+/g,'')+'.pdf';
+const saveBlob=(blob,name)=>{const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)};
+const download=r=>{if(!window.jspdf){toast('The PDF tool is still loading. Try again in a moment.');return}saveBlob(makePdf(r),fname(r))};
+const store={get(){try{return JSON.parse(localStorage.getItem('hsa-signed')||'null')}catch(e){return null}},set(v){try{localStorage.setItem('hsa-signed',JSON.stringify(v))}catch(e){}}};
+
+// signing
+const err=m=>$('#err').textContent=m;
+const syncSign=()=>{const ok=$('#cAgree').checked&&$('#cEsign').checked;$('#submit').disabled=!ok;$('#tickNote').hidden=ok};
+$('#cAgree').addEventListener('change',syncSign);$('#cEsign').addEventListener('change',syncSign);
+$('#form').addEventListener('submit',e=>{
+ e.preventDefault();err('');
+ const v=id=>$(id).value.trim();const r={name:v('#fName'),email:v('#fEmail'),phone:v('#fPhone'),dl:v('#fDl'),address:v('#fAddr')};
+ if(!r.name||!r.email||!r.phone||!r.dl||!r.address)return err('Please fill in every field.');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email))return err('Please check your email address.');
+ if(!$('#cAgree').checked||!$('#cEsign').checked)return err('Please tick both boxes.');
+ if(!pad.drawn())return err('Please draw your signature in the box.');
+ if(!window.jspdf)return err('The page is still loading. Wait a few seconds and try again.');
+ const now=new Date();
+ Object.assign(r,{signature:pad.png(),signedAt:now.toISOString(),signedLocal:now.toLocaleString('en-US',{timeZone:'America/Los_Angeles',dateStyle:'long',timeStyle:'short'})+' Pacific Time',ua:navigator.userAgent.slice(0,300),version:VERSION});
+ const blob=makePdf(r);store.set(r);saveBlob(blob,fname(r));
+ const f=$('#fs');f.action='https://formsubmit.co/'+TO;
+ const add=(n,val)=>{const i=document.createElement('input');i.type='hidden';i.name=n;i.value=val;f.appendChild(i)};
+ f.innerHTML='';
+ add('_subject','Signed: House-Sitting Agreement - '+r.name);
+ add('_template','table');
+ add('_next',location.href.split('#')[0].split('?')[0]+'?signed=1#info');
+ add('_autoresponse','Thank you for signing the House-Sitting and Pet-Care Agreement for 509 Tremont Ave, Long Beach. A copy of what you submitted is below. Your signed PDF was downloaded to your device when you signed, and David has received a copy too. Questions: text David at +1 (972) 357-6531 or Alicia at +1 (323) 594-1399.');
+ add('Full legal name',r.name);add('email',r.email);add('Phone',r.phone);add('Driver license number',r.dl);add('Permanent home address',r.address);
+ add('Agreed to the whole Agreement','Yes');add('Agreed to sign electronically','Yes');add('Signed at',r.signedLocal+' ('+r.signedAt+')');add('Agreement version',VERSION);
+ try{const fi=document.createElement('input');fi.type='file';fi.name='attachment';const dt=new DataTransfer();dt.items.add(new File([blob],fname(r),{type:'application/pdf'}));fi.files=dt.files;f.appendChild(fi)}catch(x){}
+ const b=$('#submit');b.disabled=true;b.textContent='Sending…';
+ setTimeout(()=>f.submit(),600)});
+$('#dlBlank').onclick=()=>{if(!window.jspdf){toast('The PDF tool is still loading. Try again in a moment.');return}saveBlob(makePdf({}),fnameBlank)};
+$('#dlMine').onclick=()=>mine&&download(mine);
+const renderMine=()=>{
+ const s=!!mine;$('#form').hidden=s;$('#done').hidden=!s;
+ const st=$('#status');st.className='pill'+(s?' ok':'');st.textContent=s?'Signed by '+(mine.name||'')+' on '+(mine.signedLocal||''):'Not signed yet';
+ if(s){$('#doneTxt').textContent=(mine.name||'')+' signed on '+(mine.signedLocal||'')+'.';if(okImg(mine.signature))$('#doneSig').src=mine.signature}
+ renderInfo()};
+
+// house info (shown after signing)
+const ITEMS=[
+{id:'wifi',kind:'wifi',title:'Wi-Fi',network:'',password:''},
+{id:'code',kind:'code',title:'House door code',code:'',note:'Keypad entry. Do not share the code with anyone.'},
+{id:'clean',kind:'text',title:'Street cleaning',body:'Street cleaning is on Thursdays and Fridays.\n\nRead the posted street signs for the exact hours on each side of the street, and move your car before then. Tickets and tow fees are on you.\n\nYou can always park in our spot by the driveway, which isn\'t affected by street cleaning.'},
+{id:'trash',kind:'text',title:'Trash day',body:'Trash pickup is every Tuesday.\n\nTake the bins out to the curb on Monday evening.\nBring them back in on Tuesday after pickup.'},
+{id:'near',kind:'text',title:'Nearby attractions',body:'Close by (walk, bike or a few minutes\' drive):\n\n- Belmont Shore, 2nd Street: shops, restaurants and coffee\n- Bluff Park: ocean-view path along the bluffs on Ocean Blvd\n- Belmont Veterans Memorial Pier and the beach\n- Colorado Lagoon: park and calm-water lagoon\n- Retro Row on 4th Street: vintage shops, cafes and bars\n- Naples Island: canal walks and gondola rides\n- Long Beach Museum of Art, on Ocean Blvd\n\nA short drive downtown:\n\n- Aquarium of the Pacific and Shoreline Village\n- The Queen Mary'}];
+const ICON={wifi:'<path d="M2 9a15 15 0 0 1 22 0M6 13a9 9 0 0 1 14 0M10 17a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="13" cy="21" r="1.6" fill="currentColor"/>',code:'<rect x="5" y="3" width="16" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><circle cx="10" cy="9" r="1.4"/><circle cx="16" cy="9" r="1.4"/><circle cx="10" cy="14" r="1.4"/><circle cx="16" cy="14" r="1.4"/><circle cx="13" cy="19" r="1.4"/></g>',text:'<path d="M6 3h10l5 5v15H6z M16 3v5h5 M9 13h9 M9 17h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'};
+const renderInfo=()=>{
+ const open=!!mine;$('#lock').hidden=open;
+ const t=$('#tiles');if(!open){t.innerHTML='';$('#panel').hidden=true;return}
+ t.innerHTML=ITEMS.map(it=>`<button class="tile" data-id="${it.id}" aria-pressed="${it.id===openId}"><svg viewBox="0 0 26 26">${ICON[it.kind]}</svg>${esc(it.title)}</button>`).join('');
+ const p=$('#panel'),it=ITEMS.find(x=>x.id===openId);if(!it){p.hidden=true;return}p.hidden=false;
+ const cp=(v,l)=>v?`<button class="btn" data-copy="${esc(v)}">Copy ${l}</button>`:'';
+ let h=`<h3>${esc(it.title)}</h3>`;
+ if(it.kind==='wifi')h+=`<div class="kv"><b>Network</b><span class="big">${esc(it.network||'Ask David')}</span>${cp(it.network,'name')}</div><div class="kv"><b>Password</b><span class="big">${esc(it.password||'Ask David')}</span>${cp(it.password,'password')}</div>`;
+ else if(it.kind==='code')h+=`<div class="kv"><span class="big">${esc(it.code||'Ask David')}</span>${cp(it.code,'code')}</div><p class="body">${esc(it.note)}</p>`;
+ else h+=`<p class="body">${esc(it.body)}</p>`;
+ p.innerHTML=h};
+$('#tiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;openId=openId===b.dataset.id?null:b.dataset.id;renderInfo()});
+$('#panel').addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);toast('Copied')}catch(x){toast('Copy was blocked. Select the text instead.')}});
+
+mine=store.get();
+if(new URLSearchParams(location.search).get('signed')&&mine)toast('Signed and sent. Thank you!');
+renderMine();
+}
+</script>
+</body></html>
