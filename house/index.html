@@ -187,7 +187,7 @@ const plain=s=>s.replace(/\*\*/g,'');
 $('#agr').innerHTML=AGR.map(b=>b.h?`<h3>${esc(b.h)}</h3>`:b.p?`<p>${fmt(b.p)}</p>`:b.ol?`<ol>${b.ol.map(x=>`<li>${fmt(x)}</li>`).join('')}</ol>`:b.t?`<div class="scroll"><table class="stack"><thead><tr>${b.t[0].map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${b.t.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'').join('');
 
 const RES=[{key:'david',name:'David Davliatov'},{key:'alicia',name:'Alicia Renteria-Davliatov'}];const residents={};
-const TO='daviddavlyatov@gmail.com';
+const TO='8a79c8c695b4d4ef21651b804dd13d9a';
 let mine=null,openId=null;
 const toastEl=$('#toast');let tt;
 const toast=m=>{toastEl.textContent=m;toastEl.hidden=false;clearTimeout(tt);tt=setTimeout(()=>toastEl.hidden=true,2600)};
