@@ -71,7 +71,7 @@ label.f{display:block;font-weight:600;font-size:15px}label.f input{display:block
 <section class="band" id="sign"><div class="wrap">
 <h2>Sign the agreement</h2>
 <p class="note" id="gate" hidden></p>
-<form id="fs" method="POST" enctype="multipart/form-data" hidden></form>
+
 <form id="form" novalidate>
 <div class="grid">
 <label class="f full">Full legal name<input id="fName" autocomplete="name" required></label>
@@ -88,12 +88,14 @@ label.f{display:block;font-weight:600;font-size:15px}label.f input{display:block
 <p id="err" role="alert"></p>
 <button class="btn pri" id="submit" type="submit" disabled>Sign the agreement</button>
 <p class="mut" id="tickNote">Tick both boxes above to turn on the Sign button.</p>
-<p class="mut">When you tap Sign, your signed copy (PDF) downloads to your device and is emailed to David. You also get an email with a copy of what you submitted. A quick "I'm not a robot" check may appear first.</p>
+<p class="mut">When you tap Sign, your signed copy (PDF) saves to your device. Then you tap one button to send it to David.</p>
 </form>
 <div class="done" id="done" hidden>
 <h3>Signed. Thank you!</h3><p id="doneTxt"></p><img id="doneSig" alt="Your signature">
-<div class="row"><button class="btn pri" id="dlMine">Download my signed copy (PDF)</button><span class="mut" id="dlMsg"></span></div>
-<p class="mut">A copy was emailed to David, and a confirmation went to your email. The house info below is now open.</p>
+<p style="font-weight:600;margin:14px 0 4px">Last step: send your signed copy to David.</p>
+<div class="row"><button class="btn pri" id="sendBtn">Send signed copy to David</button><button class="btn" id="dlMine">Download my copy again</button></div>
+<p class="mut" id="sendMsg">Choose Mail or Messages. David's email: daviddavlyatov@gmail.com, phone: +1 (972) 357-6531.</p>
+<p class="mut">Your copy was saved to your device. The house info below is now open.</p>
 </div>
 </div></section>
 
@@ -187,7 +189,7 @@ const plain=s=>s.replace(/\*\*/g,'');
 $('#agr').innerHTML=AGR.map(b=>b.h?`<h3>${esc(b.h)}</h3>`:b.p?`<p>${fmt(b.p)}</p>`:b.ol?`<ol>${b.ol.map(x=>`<li>${fmt(x)}</li>`).join('')}</ol>`:b.t?`<div class="scroll"><table class="stack"><thead><tr>${b.t[0].map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${b.t.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'').join('');
 
 const RES=[{key:'david',name:'David Davliatov'},{key:'alicia',name:'Alicia Renteria-Davliatov'}];const residents={};
-const TO='8a79c8c695b4d4ef21651b804dd13d9a';
+const TO='daviddavlyatov@gmail.com';
 let mine=null,openId=null;
 const toastEl=$('#toast');let tt;
 const toast=m=>{toastEl.textContent=m;toastEl.hidden=false;clearTimeout(tt);tt=setTimeout(()=>toastEl.hidden=true,2600)};
@@ -241,19 +243,16 @@ $('#form').addEventListener('submit',e=>{
  if(!window.jspdf)return err('The page is still loading. Wait a few seconds and try again.');
  const now=new Date();
  Object.assign(r,{signature:pad.png(),signedAt:now.toISOString(),signedLocal:now.toLocaleString('en-US',{timeZone:'America/Los_Angeles',dateStyle:'long',timeStyle:'short'})+' Pacific Time',ua:navigator.userAgent.slice(0,300),version:VERSION});
- const blob=makePdf(r);store.set(r);saveBlob(blob,fname(r));
- const f=$('#fs');f.action='https://formsubmit.co/'+TO;
- const add=(n,val)=>{const i=document.createElement('input');i.type='hidden';i.name=n;i.value=val;f.appendChild(i)};
- f.innerHTML='';
- add('_subject','Signed: House-Sitting Agreement - '+r.name);
- add('_template','table');
- add('_next',location.href.split('#')[0].split('?')[0]+'?signed=1#info');
- add('_autoresponse','Thank you for signing the House-Sitting and Pet-Care Agreement for 509 Tremont Ave, Long Beach. A copy of what you submitted is below. Your signed PDF was downloaded to your device when you signed, and David has received a copy too. Questions: text David at +1 (972) 357-6531 or Alicia at +1 (323) 594-1399.');
- add('Full legal name',r.name);add('email',r.email);add('Phone',r.phone);add('Driver license number',r.dl);add('Permanent home address',r.address);
- add('Agreed to the whole Agreement','Yes');add('Agreed to sign electronically','Yes');add('Signed at',r.signedLocal+' ('+r.signedAt+')');add('Agreement version',VERSION);
- try{const fi=document.createElement('input');fi.type='file';fi.name='attachment';const dt=new DataTransfer();dt.items.add(new File([blob],fname(r),{type:'application/pdf'}));fi.files=dt.files;f.appendChild(fi)}catch(x){}
- const b=$('#submit');b.disabled=true;b.textContent='Sending…';
- setTimeout(()=>f.submit(),600)});
+ const blob=makePdf(r);store.set(r);saveBlob(blob,fname(r));mine=r;renderMine();
+ setTimeout(()=>$('#done').scrollIntoView({behavior:'smooth',block:'start'}),100)});
+const sendDavid=async()=>{
+ if(!mine||!window.jspdf)return;
+ const file=new File([makePdf(mine)],fname(mine),{type:'application/pdf'});
+ const text='Signed House-Sitting Agreement - '+(mine.name||'')+', signed '+(mine.signedLocal||'')+'.';
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Signed House-Sitting Agreement',text});$('#sendMsg').textContent='Sent. Thank you!';return}}catch(e){if(e&&e.name==='AbortError')return}
+ $('#sendMsg').textContent='Your phone can\'t attach it automatically. An email to David will open: attach the PDF that downloaded, then send.';
+ location.href='mailto:'+TO+'?subject='+encodeURIComponent('Signed House-Sitting Agreement - '+(mine.name||''))+'&body='+encodeURIComponent(text+'\n\nThe signed PDF is attached.')};
+$('#sendBtn').onclick=sendDavid;
 $('#dlBlank').onclick=()=>{if(!window.jspdf){toast('The PDF tool is still loading. Try again in a moment.');return}saveBlob(makePdf({}),fnameBlank)};
 $('#dlMine').onclick=()=>mine&&download(mine);
 const renderMine=()=>{
@@ -285,7 +284,6 @@ $('#tiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b
 $('#panel').addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);toast('Copied')}catch(x){toast('Copy was blocked. Select the text instead.')}});
 
 mine=store.get();
-if(new URLSearchParams(location.search).get('signed')&&mine)toast('Signed and sent. Thank you!');
 renderMine();
 }
 </script>
