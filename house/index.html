@@ -88,13 +88,12 @@ label.f{display:block;font-weight:600;font-size:15px}label.f input{display:block
 <p id="err" role="alert"></p>
 <button class="btn pri" id="submit" type="submit" disabled>Sign the agreement</button>
 <p class="mut" id="tickNote">Tick both boxes above to turn on the Sign button.</p>
-<p class="mut">When you tap Sign, your signed copy (PDF) saves to your device. Then you tap one button to send it to David.</p>
+<p class="mut">When you tap Sign, your signed copy (PDF) saves to your device and is emailed to you and to David.</p>
 </form>
 <div class="done" id="done" hidden>
 <h3>Signed. Thank you!</h3><p id="doneTxt"></p><img id="doneSig" alt="Your signature">
-<p style="font-weight:600;margin:14px 0 4px">Last step: send your signed copy to David.</p>
-<div class="row"><button class="btn pri" id="sendBtn">Send signed copy to David</button><button class="btn" id="dlMine">Download my copy again</button></div>
-<p class="mut" id="sendMsg">Choose Mail or Messages. David's email: daviddavlyatov@gmail.com, phone: +1 (972) 357-6531.</p>
+<p class="mut" id="sendMsg" style="font-weight:600">A signed copy was emailed to you and to David.</p>
+<div class="row"><button class="btn" id="dlMine">Download my copy again</button><button class="btn" id="sendBtn" hidden>Send signed copy to David</button></div>
 <p class="mut">Your copy was saved to your device. The house info below is now open.</p>
 </div>
 </div></section>
@@ -190,6 +189,7 @@ $('#agr').innerHTML=AGR.map(b=>b.h?`<h3>${esc(b.h)}</h3>`:b.p?`<p>${fmt(b.p)}</p
 
 const RES=[{key:'david',name:'David Davliatov'},{key:'alicia',name:'Alicia Renteria-Davliatov'}];const residents={};
 const TO='daviddavlyatov@gmail.com';
+const MAILER='https://script.google.com/macros/s/AKfycbyU6uOByJuRvRLoYLDIYIQR1KkGtRAztI51zzBxHxxd0yU-IWHLqHqwhNLBA9AWkYhckA/exec';
 let mine=null,openId=null;
 const toastEl=$('#toast');let tt;
 const toast=m=>{toastEl.textContent=m;toastEl.hidden=false;clearTimeout(tt);tt=setTimeout(()=>toastEl.hidden=true,2600)};
@@ -240,7 +240,16 @@ $('#form').addEventListener('submit',e=>{
  if(!window.jspdf)return err('The page is still loading. Wait a few seconds and try again.');
  const now=new Date();
  Object.assign(r,{signature:pad.png(),signedAt:now.toISOString(),signedLocal:now.toLocaleString('en-US',{timeZone:'America/Los_Angeles',dateStyle:'long',timeStyle:'short'})+' Pacific Time',ua:navigator.userAgent.slice(0,300),version:VERSION});
- const blob=makePdf(r);store.set(r);saveBlob(blob,fname(r));mine=r;renderMine();
+ const blob=makePdf(r);store.set(r);saveBlob(blob,fname(r));
+ const b=$('#submit');b.disabled=true;b.textContent='Sending…';
+ const fr=new FileReader();fr.onload=async()=>{
+  const body=JSON.stringify({pdf:String(fr.result).split(',')[1],filename:fname(r),name:r.name,email:r.email,phone:r.phone,dl:r.dl,address:r.address,signedLocal:r.signedLocal});
+  let ok=true;try{await fetch(MAILER,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body})}catch(x){ok=false}
+  r.emailed=ok;store.set(r);mine=r;renderMine();
+  $('#sendMsg').textContent=ok?'A signed copy was emailed to you ('+r.email+') and to David.':'We could not email it automatically. Tap the button below to send it to David.';
+  $('#sendBtn').hidden=ok;
+  setTimeout(()=>$('#done').scrollIntoView({behavior:'smooth',block:'start'}),100)};
+ fr.readAsDataURL(blob);return;
  setTimeout(()=>$('#done').scrollIntoView({behavior:'smooth',block:'start'}),100)});
 const sendDavid=async()=>{
  if(!mine||!window.jspdf)return;
@@ -255,6 +264,7 @@ $('#dlMine').onclick=()=>mine&&download(mine);
 const renderMine=()=>{
  const s=!!mine;$('#form').hidden=s;$('#done').hidden=!s;
  const st=$('#status');st.className='pill'+(s?' ok':'');st.textContent=s?'Signed by '+(mine.name||'')+' on '+(mine.signedLocal||''):'Not signed yet';
+ if(s&&mine.emailed===false){$('#sendMsg').textContent='We could not email it automatically. Tap the button below to send it to David.';$('#sendBtn').hidden=false}
  if(s){$('#doneTxt').textContent=(mine.name||'')+' signed on '+(mine.signedLocal||'')+'.';if(okImg(mine.signature))$('#doneSig').src=mine.signature}
  renderInfo()};
 
