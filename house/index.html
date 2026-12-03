@@ -224,7 +224,7 @@ const fnameBlank='House-Sitting Agreement - 509 Tremont Ave.pdf';
 const fname=r=>'House-Sitting Agreement signed by '+String(r.name||'sitter').replace(/[^\w ]+/g,'')+'.pdf';
 const saveBlob=(blob,name)=>{const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)};
 const download=r=>{if(!window.jspdf){toast('The PDF tool is still loading. Try again in a moment.');return}saveBlob(makePdf(r),fname(r))};
-const store={get(){try{return JSON.parse(localStorage.getItem('hsa-signed-v2')||'null')}catch(e){return null}},set(v){try{localStorage.setItem('hsa-signed-v2',JSON.stringify(v))}catch(e){}}};
+const store={get(){try{return JSON.parse(localStorage.getItem('hsa-signed-v3')||'null')}catch(e){return null}},set(v){try{localStorage.setItem('hsa-signed-v3',JSON.stringify(v))}catch(e){}}};
 
 // signing
 const err=m=>$('#err').textContent=m;
